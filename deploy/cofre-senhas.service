@@ -1,0 +1,24 @@
+[Unit]
+Description=Cofre pessoal de senhas GBAINFO
+After=network.target
+
+[Service]
+Type=simple
+User=cofre
+Group=cofre
+WorkingDirectory=/opt/cofre-senhas
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8788
+Environment=COFRE_DB=/opt/cofre-senhas/data/cofre.sqlite
+Environment=COFRE_STATIC=/opt/cofre-senhas/dist
+Environment=COFRE_COOKIE_SECURE=1
+EnvironmentFile=/opt/cofre-senhas/data/cofre.env
+ExecStart=/opt/cofre-senhas/node_modules/.bin/tsx /opt/cofre-senhas/server/index.ts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
